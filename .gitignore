@@ -28,3 +28,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+/dist/
+/runtime/
+__pycache__/
+*.pyc
