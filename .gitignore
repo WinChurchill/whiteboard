@@ -1,0 +1,30 @@
+# Private board state, summaries and diagnostic exports
+/data/
+*.json
+*.jsonl
+*.ndjson
+*.sqlite*
+*.db
+*.log
+*.bak
+*.tmp
+*.zip
+
+# Local agent settings and credentials
+.claude/
+.codex/
+.dsh/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Editor and platform files
+.vscode/
+.idea/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

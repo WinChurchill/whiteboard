@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiteboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 2h28v19l-9 9H2z' fill='%23101214'/%3E%3Cpath d='M2 2h28v7H2z' fill='%23ffe100'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/board.css">
+</head>
+<body>
+<div id="board">
+  <header>
+    <h1 id="date"></h1>
+    <div id="share" class="din"></div>
+    <p id="attention"></p>
+    <div class="top-actions"><button id="daily" type="button">Daily summaries</button><button id="add" type="button">+ Card</button></div>
+    <div id="bar" role="img"></div>
+  </header>
+  <main>
+    <section class="zone" data-zone="now"><h2><i></i>Now<small></small></h2><div class="field"></div></section>
+    <section class="zone" data-zone="soon"><h2><i></i>Soon<small></small></h2><div class="field"></div></section>
+    <section class="zone" data-zone="parked"><h2><i></i>Parked<small></small></h2><div class="field"></div></section>
+  </main>
+  <aside>
+    <section id="running"><h2>Working now</h2><ul></ul></section>
+    <section id="waiting"><h2>Waiting on you</h2><ul></ul></section>
+    <section id="loose"><h2>Loose threads</h2><p class="hint">Drag one onto a card to file it, or onto the board to give it its own card.</p><ul></ul></section>
+  </aside>
+  <footer><span id="sources"></span><button id="off" type="button"></button></footer>
+</div>
+<dialog id="card"></dialog>
+<dialog id="offlist"></dialog>
+<dialog id="setup" aria-labelledby="daily-title">
+  <h2 id="daily-title">Daily summaries</h2>
+  <p>Have Claude or Codex refresh the “Going on” text for Now cards with new activity. Summaries you wrote stay untouched.</p>
+  <div class="schedule"><label for="daily-time">Every day · local time</label><input id="daily-time" type="time" value="08:00" required></div>
+  <ol>
+    <li>Copy the setup request below.</li>
+    <li>Paste it into one local chat in Claude Code Desktop or Codex Desktop and send it.</li>
+    <li>Review the folder and time, then approve the task. Check the first run in your agent’s Scheduled view.</li>
+  </ol>
+  <p class="privacy">Your agent receives this folder path and can process project names and status excerpts from all connected apps, including through its provider. Runs use your agent plan. No account details are needed here.</p>
+  <details><summary>Preview setup request</summary><textarea id="request" readonly rows="6" aria-label="Setup request"></textarea></details>
+  <div class="acts"><button type="button" id="copy-request" disabled>Copy setup request</button><span class="gap"></span><button id="close-setup" type="button">Close</button></div>
+  <p class="facts" id="setup-result" role="status"></p>
+  <p class="facts">Use one agent per board. Keep the computer awake and that agent open at run time. Pause or remove the task in your agent.</p>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/board.js" type="module"></script>
+</body>
+</html>
