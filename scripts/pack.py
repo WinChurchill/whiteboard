@@ -18,7 +18,8 @@ TARGETS = {
     'linux-arm64': ('linux-arm64.tar.xz', '1d72b6c0f94bed300f455af7a57c373b1b899cf6768c51176b336a200db5de31'),
 }
 FILES = (
-    'board.mjs', 'LICENSE', 'README.md', 'lib/brief.mjs', 'lib/cli.mjs',
+    'board.mjs', 'LICENSE', 'README.md', 'docs/mark.svg', 'docs/board.png',
+    'lib/brief.mjs', 'lib/cli.mjs',
     'lib/daily.mjs', 'lib/projects.mjs', 'lib/server.mjs', 'lib/sources.mjs',
     'lib/state.mjs', 'lib/text.mjs', 'web/board.css', 'web/board.js',
     'web/index.html', 'web/layout.mjs', 'web/setup.mjs',

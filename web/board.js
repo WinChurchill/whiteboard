@@ -1,9 +1,9 @@
 // The board itself. Everything read from sessions is written with textContent, never as HTML.
+import { SIZE, GRID, SENTENCES, NOW_MAX, SOON_DAYS, initialZone, cell, dropIndex } from './layout.mjs';
+import { bindSetup } from './setup.mjs';
 const $ = (sel, root = document) => root.querySelector(sel);
 const DAY = 86400e3;
 const TOP = 14;
-import { SIZE, GRID, SENTENCES, NOW_MAX, SOON_DAYS, initialZone, cell, dropIndex } from './layout.mjs';
-import { bindSetup } from './setup.mjs';
 
 let data = null;     // last /api/board answer
 let state = null;    // your marks; saved on every change

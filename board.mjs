@@ -11,7 +11,7 @@ const HERE = import.meta.dirname;
 const PORT = Number(process.env.WHITEBOARD_PORT ?? 4177);
 const ORIGIN = 'http://127.0.0.1:' + PORT;
 const store = createStore(path.join(HERE, 'data'));
-const runtime = path.dirname(process.execPath) === path.join(HERE, 'runtime')
+const runtime = path.relative(path.join(HERE, 'runtime'), path.dirname(process.execPath)) === ''
   ? './runtime/' + path.basename(process.execPath) : 'node';
 const look = () => assets.map(f => fs.statSync(path.join(HERE, 'web', f)).mtimeMs).join();
 

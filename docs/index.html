@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whiteboard — A local project board for coding agents</title>
+<meta name="description" content="Follow Claude Code, Codex and DSH projects on one local board. Free downloads for Windows, Apple silicon and Linux.">
+<meta property="og:image" content="https://winchurchill.github.io/whiteboard/board.png">
+<meta name="theme-color" content="#f6f5ed">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="mark.svg" width="39" height="39" alt="">Whiteboard</a>
+  <nav aria-label="Main"><a href="#downloads">Downloads</a><a href="https://github.com/WinChurchill/whiteboard">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="intro">
+    <p class="label"><i></i> v0.2.0 &nbsp; / &nbsp; MIT licensed</p>
+    <h1>One board <br>for your<br><span>coding agents.</span></h1>
+    <p class="lead">Track projects across Claude Code, Codex and DSH. See what’s running and which decisions are waiting for you.</p>
+    <a class="button" id="download" href="#downloads"><span>Choose a download</span><b aria-hidden="true">↓</b></a>
+    <p class="hint" id="hint">Windows · macOS · Linux</p>
+    <a class="other" href="#downloads">All builds and setup instructions</a>
+  </div>
+  <figure>
+    <a class="shot" href="board.png" target="_blank" rel="noopener" aria-label="Open the full-size screenshot in a new tab">
+      <img width="1574" height="1076" src="board.png" alt="Whiteboard with three active projects, a missing decision about PDF exports, and a queue of projects for later.">
+    </a>
+    <figcaption><span>Sample workspace</span><a href="board.png" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+  </figure>
+</section>
+<section class="features wrap" aria-label="How it works">
+  <div><h2><i></i>Pick three priorities</h2><p>Drag up to three projects into Now. Keep the rest in Soon or Parked until you’re ready for them.</p></div>
+  <div><h2><i></i>Catch open questions</h2><p>Review questions from recent sessions. Jump back to a Claude or Codex thread from its card.</p></div>
+  <div><h2><i></i>Track your attention</h2><p>See how many of your messages went to each project over the last seven days.</p></div>
+</section>
+<section class="dark" id="downloads">
+  <div class="wrap">
+    <div class="title"><h2>Download Whiteboard</h2><a href="https://github.com/WinChurchill/whiteboard/releases/tag/v0.2.0">Release notes ↗</a></div>
+    <p>Extract the archive to a private, writable folder. Node.js is included. No package manager or API key required.</p>
+    <div class="builds">
+      <a id="win" href="https://github.com/WinChurchill/whiteboard/releases/download/v0.2.0/Whiteboard-windows-x64.zip"><strong>Windows</strong><span>x64</span><small>Open Whiteboard.cmd</small><b>ZIP ↓</b></a>
+      <a id="mac" href="https://github.com/WinChurchill/whiteboard/releases/download/v0.2.0/Whiteboard-macos-arm64.zip"><strong>macOS</strong><span>Apple silicon</span><small>Open Whiteboard.command</small><b>ZIP ↓</b></a>
+      <a id="linux" href="https://github.com/WinChurchill/whiteboard/releases/download/v0.2.0/Whiteboard-linux-x64.tar.gz"><strong>Linux</strong><span>x64 · glibc</span><small>Run ./whiteboard</small><b>TAR.GZ ↓</b></a>
+      <a id="arm" href="https://github.com/WinChurchill/whiteboard/releases/download/v0.2.0/Whiteboard-linux-arm64.tar.gz"><strong>Linux</strong><span>ARM64 · glibc</span><small>Run ./whiteboard</small><b>TAR.GZ ↓</b></a>
+    </div>
+    <p class="fine">The launchers are unsigned. macOS may block the command file. See <a href="https://github.com/WinChurchill/whiteboard#run-from-source">source setup</a> for an alternative. <a href="https://github.com/WinChurchill/whiteboard/releases/download/v0.2.0/SHA256SUMS.txt">Verify checksums ↓</a></p>
+  </div>
+</section>
+<section class="faq wrap">
+  <h2>Before you start</h2>
+  <div>
+    <details open><summary>What does Whiteboard read?</summary><p>It looks for supported session logs on your computer. Cards can show paths, private messages and pending questions. Keep your working folder private. This website only shows a fictional workspace.</p></details>
+    <details><summary>Do I need an AI subscription?</summary><p>The board works by itself. Optional daily summaries use one of your desktop agents. Its provider may receive project names and status excerpts from connected apps. You can skip this step.</p></details>
+    <details><summary>How do I keep my board when I upgrade?</summary><p>Stop the old server, back up the <code>data</code> folder and copy it into the newly extracted Whiteboard folder before launching. Point any scheduled task at the new folder.</p></details>
+    <details><summary>Why is a project missing?</summary><p>Check the footer for unavailable sources, then look under Loose threads or the off-board list. Session formats vary. Web-only chats without a local session won’t appear. Use + Card to add a project manually.</p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="28" height="28">Whiteboard</a><a href="https://github.com/WinChurchill/whiteboard/blob/main/LICENSE">MIT License</a><a href="https://github.com/WinChurchill/whiteboard/issues">Report an issue ↗</a></footer>
+</body>
+</html>

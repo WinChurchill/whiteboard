@@ -45,6 +45,7 @@ def check(archive):
         subprocess.run([node, '--test'], cwd=ROOT, env=env, check=True)
         result = subprocess.check_output([str(launcher), '--check'], cwd=app, env=env, timeout=30)
         assert json.loads(result)['cards'] == []
+        assert not (app / 'data').exists()
         server = subprocess.Popen([node, 'board.mjs'], cwd=app, env=env)
 
         def api(path, body=None):
@@ -64,6 +65,9 @@ def check(archive):
                         raise
                     time.sleep(0.1)
             assert initial['projects'] == []
+            for name in ('', 'board.css', 'board.js', 'layout.mjs', 'setup.mjs'):
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/{name}', timeout=4) as asset:
+                    assert asset.read() == (app / 'web' / (name or 'index.html')).read_bytes()
             assert api('setup')['runtime'] == './' + runtime
             assert api('state', {'rev': 0, 'note': {'example': 'Hello'}})['rev'] == 1
             assert api('board')['state']['note']['example'] == 'Hello'
